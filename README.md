@@ -4,6 +4,9 @@
 [![Remote MCP Transport](https://img.shields.io/badge/Transport-Streamable%20HTTP-success.svg)](https://mcp.holidayexplore.com/mcp)
 [![mcptry](https://mcptry.com/badge/com.holidayexplore/mcp)](https://mcptry.com/servers/com.holidayexplore/mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Listed on Serverdex](https://serverdex.io/brand/badge.svg)](https://serverdex.io/server/com-holidayexplore-mcp?utm_source=badge)
+
+[![Add to Cursor](https://serverdex.io/brand/install-cursor.svg)](https://serverdex.io/install/cursor/com-holidayexplore-mcp) [![Add to VS Code](https://serverdex.io/brand/install-vscode.svg)](https://serverdex.io/install/vscode/com-holidayexplore-mcp) [![Open in Claude Code](https://serverdex.io/brand/install-claude-code.svg)](https://serverdex.io/install/claude-code/com-holidayexplore-mcp)
 
 Official Model Context Protocol (MCP) Remote Server for [HolidayExplore](https://holidayexplore.com).
 
@@ -31,8 +34,8 @@ The server provides 4 focused, read-only tools powered by edge caching (<30ms re
 Fetches statutory public holidays, bank closures, and financial market observances for any of our 48 supported nations.
 - **Parameters:**
   - `country` (string, required): 2-letter ISO country code (e.g. `US`, `GB`, `DE`, `JP`, `IN`, `SG`, `AU`).
-  - `year` (number, required): Year `2026` or `2027`.
-  - `month` (number, optional): Integer `1`-`12` to filter by month.
+  - `year` (integer, required): Year `2026` or `2027`.
+  - `month` (integer, optional): Integer `1`-`12` to filter by month.
   - `type` (string, optional): Filter by `all`, `statutory`, `bank`, or `observance`.
 
 ### 2. `check_date_status`
@@ -47,13 +50,14 @@ Calculates net business days between two dates, accounting for country-specific 
   - `country` (string, required): 2-letter ISO country code.
   - `start_date` (string, required): Start date in `YYYY-MM-DD` format.
   - `end_date` (string, required): End date in `YYYY-MM-DD` format.
-  - `include_start` (boolean, optional): Whether to include the start date (default: true).
+  - `hours_per_day` (number, optional): Working hours per day, used to calculate total billable work hours.
 
 ### 4. `check_payment_rails_and_markets`
 Retrieves central bank RTGS payment rail operating hours, daily wire cutoff times, ACH batch settlement rules, and stock exchange trading schedules.
 - **Parameters:**
-  - `country` (string, required): 2-letter ISO country code.
-  - `query_date` (string, optional): Target date (`YYYY-MM-DD` or `today`) to evaluate real-time open/halt status.
+  - `country` (string, required): 2-letter ISO country code or country name keyword (e.g. `US`, `Germany`, `Brazil`).
+  - `region` (string, optional): Geographic region filter (e.g. `Europe`, `Americas`, `Asia-Pacific`, `Middle East`, `Africa`).
+  - `rail` (string, optional): Payment rail filter (`SEPA`, `Fedwire`, `ACH`, `RTP`, `PIX`, `CHAPS`, `BACS`, `TARGET2`).
 
 ---
 
@@ -123,6 +127,7 @@ Once connected, you can ask your AI client natural language questions like:
 ## Directory Registrations
 
 - **Official MCP Registry:** Listed as `com.holidayexplore/mcp` ([View Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers?search=holidayexplore))
+- **Serverdex:** Listed and claimed ([View Serverdex listing](https://serverdex.io/server/com-holidayexplore-mcp))
 - **Glama:** [Submit to Glama MCP Servers](https://glama.ai/mcp/servers)
 - **Smithery:** [Submit to Smithery](https://smithery.ai)
 
@@ -130,4 +135,4 @@ Once connected, you can ask your AI client natural language questions like:
 
 ## License
 
-MIT License
+MIT. See the [LICENSE](LICENSE) file for details.
